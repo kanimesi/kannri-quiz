@@ -1,17 +1,17 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="claude:viewport-fit-sides" content="cover"><title>管理会計論 論文対策集 一問一答</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Shippori+Mincho:wght@500;700&display=swap"><style>html{color-scheme:dark}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
+<style>html{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
 <style>
-/* Dark theme fixed 2026-11-27: light theme removed; :root carries the dark (orange accent) palette unconditionally, with no OS-theme or attribute branching. */
-/* Layout: sticky mode bar on top, filter drawer, one large question card at a time (reading width ~760px). */
+/* CPA-style light theme 2026-12-08: this site only leaves the dark-fixed theme and follows the CPA Web problem-set look (white bg, grey header bar, light-blue primary buttons). Palette only; no layout structure or JS changes here. */
+/* Layout: sticky mode bar on top, filter drawer, one large question card at a time (reading width ~900px). */
 :root{
-  --bg:#1d130a; --surface:#2b1d10; --surface2:#3d2b16; --ink:#f7ead7; --muted:#c9ab8d; --line:#4e3a24;
-  --accent:#fb923c; --accent-ink:#2b1703; --accent-soft:#472a0d;
-  --mark:#6e4a10; --blank:#3a3314; --blank-line:#f59e0b;
-  --ok:#59c58c; --ok-soft:#173526; --warn:#e0b44f; --warn-soft:#3b2f10; --bad:#f08077; --bad-soft:#42201d;
-  color-scheme:dark;
-  --f-ui:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Yu Gothic",sans-serif;
-  --f-doc:"Shippori Mincho","Hiragino Mincho ProN","Noto Serif CJK JP","Yu Mincho",serif;
+  --bg:#ffffff; --surface:#ffffff; --surface2:#f5f5f5; --ink:#212121; --muted:#757575; --line:#e0e0e0;
+  --accent:#64b5f6; --accent-ink:#ffffff; --accent-soft:#e3f2fd;
+  --mark:#fff59d; --blank:#e3f2fd; --blank-line:#42a5f5;
+  --ok:#2e7d32; --ok-soft:#e8f5e9; --warn:#9a6700; --warn-soft:#fff3e0; --bad:#c62828; --bad-soft:#ffebee;
+  color-scheme:light;
+  --f-ui:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;
+  --f-doc:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;
 }
 .brow .bpall{grid-column:1/-1;display:block;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
 #savewarn{color:var(--bad);font-weight:700;font-size:13px;margin-top:6px}
@@ -199,6 +199,69 @@ footer.note{margin-top:18px;font-size:12px;color:var(--muted);line-height:1.8;pa
   .card-panel main{margin-top:12px}
   .tool-btn{min-height:44px}
 }
+
+/* ===== CPA Web problem-set style override 2026-12-08 (CSS only; appended last so it wins the cascade at equal specificity) ===== */
+body{background:#ffffff;line-height:1.8}
+.wrap{max-width:900px}
+:focus-visible{outline:2px solid #64b5f6;outline-offset:2px}
+/* header: mid-grey bar, white text, about 60px tall */
+header.top{background:#9e9e9e;color:#ffffff;text-align:left;padding:12px 20px;min-height:60px;display:flex;flex-direction:column;justify-content:center;border-radius:0;margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)));padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+header.top .eyebrow{color:#ffffff;opacity:.85;margin-bottom:2px;letter-spacing:.18em}
+header.top h1{font-family:var(--f-ui);color:#ffffff;font-size:20px;font-weight:700;margin:0}
+header.top p.sub{color:#ffffff;opacity:.9;font-size:12.5px}
+/* white cards, thin grey border, very light shadow */
+.panel{background:#ffffff;border:1px solid #e0e0e0;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.card{background:#ffffff;border:1px solid #e0e0e0;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.06);padding:18px}
+/* question heading bar: grey band, white bold text */
+.crumb{background:#9e9e9e;color:#ffffff;border-radius:6px;padding:7px 12px;font-size:13px;font-weight:700}
+.crumb .pid{color:#ffffff}
+.crumb .badge{border-color:rgba(255,255,255,.7);color:#ffffff}
+.crumb .badge.hi{background:rgba(255,255,255,.25);color:#ffffff;border-color:transparent}
+h2.ptitle{font-family:var(--f-ui);font-size:18px;font-weight:700}
+.qtext{font-family:var(--f-ui);font-size:15.5px;line-height:1.9;background:#fafafa;border:1px solid #eeeeee;border-radius:6px}
+.doc,.cloze,textarea{font-family:var(--f-ui)}
+textarea{background:#ffffff;border-color:#bdbdbd;border-radius:6px}
+.sec h3{color:#616161}
+details.sec>summary{color:#42a5f5}
+.linkbtn{color:#42a5f5}
+.filter-toggle{color:#42a5f5}
+details.filters>summary{color:#42a5f5}
+/* progress bar: light grey track, light-blue progress */
+.meter{background:#eeeeee;height:10px;border-radius:5px}
+.m-o{background:#64b5f6}.m-t{background:#90caf9}.m-x{background:#bdbdbd}
+.brow .bbar{background:#eeeeee}
+/* primary buttons: light blue, rounded, full card width in action rows */
+.btn{border-radius:8px;border-color:#bdbdbd;background:#ffffff}
+.btn.primary{background:#64b5f6;border-color:#64b5f6;color:#ffffff}
+.actions .btn.primary{flex:1 1 100%;min-height:48px;font-size:16px}
+.btn.primary:disabled{background:#64b5f6;border-color:#64b5f6;color:#ffffff}
+/* tabs / chips: grey secondary, light blue when selected */
+.tab{background:#f5f5f5;border-color:#e0e0e0;border-radius:8px}
+.tab[aria-selected="true"]{background:#64b5f6;color:#ffffff;border-color:#64b5f6}
+.chip{background:#ffffff;border-color:#bdbdbd}
+.chip[aria-pressed="true"]{background:#64b5f6;border-color:#64b5f6;color:#ffffff}
+select{background:#ffffff;border-color:#bdbdbd;border-radius:6px}
+/* self-grading buttons: grey secondary (pressed state keeps the existing ok/warn/bad colours from the base rules) */
+.grade .btn{background:#eeeeee;border-color:#bdbdbd;color:#424242;border-radius:8px}
+/* tool buttons: grey secondary; the top-screen start button only is vivid orange */
+.tool-btn{background:#ffffff;border-color:#bdbdbd;border-radius:8px}
+.tool-btn.due-primary{background:#ff9800;border-color:#ff9800;color:#ffffff}
+.testcard{background:#e3f2fd;border-color:#e0e0e0;border-radius:8px}
+.search{background:#ffffff;border-color:#bdbdbd;border-radius:6px}
+.lrow,.brow,.sumrow{background:#ffffff;border-color:#e0e0e0;border-radius:8px}
+.lrow:hover,.brow:hover,.sumrow:hover{border-color:#64b5f6}
+.kc{background:#f5f5f5}
+.result{background:#f5f5f5}
+mark{background:#fff59d}
+#lb .lbbar{color:#ffffff}
+#lb .lbbar .btn{background:#ffffff;color:#212121;border-color:#ffffff}
+@media (max-width:600px){
+  header.top{padding:10px 16px;min-height:56px}
+  header.top h1{font-size:17px}
+  .card{padding:14px 12px 16px}
+  .nav{background:#ffffff}
+}
+
 </style>
 
 <div class="wrap">
