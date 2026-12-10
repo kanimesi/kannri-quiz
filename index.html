@@ -263,6 +263,30 @@ mark{background:#fff59d}
 }
 
 </style>
+<style>
+/* ===== Orange accent 2026-12-11: CPA light base kept, orange (#ff8c00 / #f57c00) added as accent.
+   CSS only; no JS logic, question data or localStorage keys changed.
+   Orange surfaces always pair with dark text #212121 for contrast.
+   NOTE: in this file <head> closes before the main style block, so this override block is
+   placed immediately after the main style block (after every existing style block) to win the cascade. ===== */
+header.top { background: #ff8c00; color: #212121; border-bottom: 4px solid #f57c00; }
+header.top .eyebrow { color: #212121; }
+header.top h1 { color: #212121; }
+header.top p.sub { color: #424242; }
+.btn.primary { background: #ff8c00; border-color: #f57c00; color: #212121; }
+.btn.primary:disabled { background: #ff8c00; border-color: #f57c00; color: #212121; }
+#cpaMemoSave { background: #ff8c00; border-color: #f57c00; color: #212121; }
+.tool-btn.due-primary { background: #ff8c00; border-color: #f57c00; color: #212121; }
+.tab[aria-selected="true"] { background: #ff8c00; border-color: #f57c00; color: #212121; }
+.chip[aria-pressed="true"] { background: #ff8c00; border-color: #f57c00; color: #212121; }
+.cpa-btn[aria-pressed="true"] { background: #ff8c00; border-color: #f57c00; color: #212121; }
+.m-o { background: #f57c00; }
+.m-t { background: #ffb74d; }
+.field-label { border-left: 6px solid #ff8c00; padding-left: 8px; }
+.kc { background: #fff3e0; color: #b26a00; }
+.cpa-chk input[type="checkbox"] { accent-color: #f57c00; }
+:focus-visible { outline-color: #ef6c00; }
+</style>
 
 <div class="wrap">
 <header class="top">
