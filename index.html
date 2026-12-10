@@ -112,6 +112,11 @@ footer.note{font-size:12px;color:var(--muted);margin-top:20px;line-height:1.7}
       <option value="30">30問</option>
       <option value="all">全部</option>
     </select>
+    <label class="flabel" for="orderSel">出題順</label>
+    <select id="orderSel" aria-label="出題順">
+      <option value="seq">順番通り</option>
+      <option value="shuffle">シャッフル</option>
+    </select>
     <button class="btn primary big" id="startBtn" type="button">スタート</button>
     <div id="savewarn" role="alert"></div>
   </div>
@@ -150,8 +155,8 @@ const byId=Object.fromEntries(DATA.map(d=>[d.id,d]));
 const isHd=p=>/^[①-⑳][^。]{0,50}$/.test(p);
 function kwRe(ks){const a=[...ks].sort((x,y)=>y.length-x.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"));return a.length?new RegExp("("+a.join("|")+")","g"):null}
 function todayStr(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
-let queue=[],pos=0,selChaps=[];
-function save(){try{const sess={mode:"flash",chaps:selChaps.slice(),imps:[],stat:"all",ord:"seq",search:"",queue:queue.slice(),pos:pos,cur:queue[pos]||null};localStorage.setItem(KEY,JSON.stringify({prog:st.prog,drafts:st.drafts,when:st.when,days:st.days,hist:st.hist,tests:st.tests,sess}));const w=$("#savewarn");if(w)w.textContent=""}catch(e){const w=$("#savewarn");if(w)w.textContent="⚠ 成績を保存できませんでした（ブラウザの保存容量不足の可能性があります）"}}
+let queue=[],pos=0,selChaps=[],ord="seq";
+function save(){try{const sess={mode:"flash",chaps:selChaps.slice(),imps:[],stat:"all",ord:ord,search:"",queue:queue.slice(),pos:pos,cur:queue[pos]||null};localStorage.setItem(KEY,JSON.stringify({prog:st.prog,drafts:st.drafts,when:st.when,days:st.days,hist:st.hist,tests:st.tests,sess}));const w=$("#savewarn");if(w)w.textContent=""}catch(e){const w=$("#savewarn");if(w)w.textContent="⚠ 成績を保存できませんでした（ブラウザの保存容量不足の可能性があります）"}}
 function noteGrade(m,id,g){const t=todayStr();st.when[m][id]={g,d:t};const h=(st.hist[m][id]=st.hist[m][id]||[]);h.push({g,d:t});if(h.length>8)h.splice(0,h.length-8);(st.days[t]=st.days[t]||{})[(m==="write"?"w":m==="cloze"?"c":"f")+":"+id]=1}
 function progF(id){return st.prog.flash[id]||""}
 function setGrade(id,g){
@@ -243,11 +248,13 @@ function rangeChaps(v){
     selChaps=rangeChaps(sel.value);
     const set=new Set(selChaps);
     queue=DATA.filter(d=>set.has(d.c)).map(d=>d.id);
+    ord=$("#orderSel").value;
+    if(ord==="shuffle"){for(let i=queue.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=queue[i];queue[i]=queue[j];queue[j]=t}}
     const cv=$("#countSel").value;
     if(cv!=="all")queue=queue.slice(0,Number(cv));
     if(!queue.length)return;
     pos=0;
-    $("#qrange").textContent=sel.options[sel.selectedIndex].text+" ・ "+queue.length+"問";
+    $("#qrange").textContent=sel.options[sel.selectedIndex].text+" ・ "+queue.length+"問"+(ord==="shuffle"?" ・ シャッフル":"");
     save();
     $("#home").hidden=true;$("#quiz").hidden=false;
     renderCard();scrollTop();
