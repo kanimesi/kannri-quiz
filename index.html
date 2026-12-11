@@ -195,10 +195,16 @@ function navHtml(){
   const right=pos>=n-1?`<button class="btn primary" id="finBtn">ホームに戻る</button>`:`<button class="btn primary" id="next">次へ →</button>`;
   return `<div class="nav"><button class="btn" id="prev" ${pos<=0?"disabled":""}>← 前へ</button><span class="pos">${n?pos+1:0} / ${n}</span>${right}</div>`;
 }
-function showBadge(id){
+let badgeTimer=null;
+function clearBadge(){
+  if(badgeTimer){clearTimeout(badgeTimer);badgeTimer=null}
   const card=$("#card");if(!card)return;
   const old=card.querySelector(".badge-stamp");if(old)old.remove();
   card.classList.remove("stamp-ok","stamp-ng");
+}
+function showBadge(id){
+  clearBadge();
+  const card=$("#card");if(!card)return;
   const g=progF(id);
   if(g==="o"||g==="x"){
     card.classList.add(g==="o"?"stamp-ok":"stamp-ng");
@@ -206,6 +212,11 @@ function showBadge(id){
     b.className="badge-stamp "+(g==="o"?"ok":"ng");
     b.textContent=g==="o"?"正解":"不正解";
     card.appendChild(b);
+    badgeTimer=setTimeout(()=>{
+      badgeTimer=null;
+      if(b.isConnected)b.remove();
+      card.classList.remove("stamp-ok","stamp-ng");
+    },1200);
   }
 }
 function refreshGradeUI(id){
@@ -220,7 +231,7 @@ function renderCard(){
   <p class="hint">頭の中で答えを思い浮かべてから、タップで模範解答を開きます。</p>
   <div class="actions"><button class="btn primary" id="show">答えを見る</button></div>
   <div id="reveal"></div></div>${navHtml()}`;
-  showBadge(d.id);
+  clearBadge();
   $("#show").onclick=()=>{
     const re=kwRe(d.k);
     $("#reveal").innerHTML=`<div class="sec"><h3>模範解答</h3><div class="doc">${answerHtml(d,re)}</div></div>${imgs(d)}${extras(d)}${gradeBar(d.id)}`;
